@@ -33,3 +33,14 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: python -m pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      API_KEY: ci-key
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait --wait-timeout 120
+      - run: curl --fail http://localhost:8000/ready
+      - if: failure()
+        run: docker compose logs
