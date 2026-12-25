@@ -63,3 +63,13 @@ jobs:
         with:
           name: sast-reports
           path: "*-report.*"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [test, docker, sast]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/deploy.sh
+      - run: kubectl get all
+      - if: failure()
+        run: kubectl describe pods && kubectl logs deployment/api --all-containers --tail 50
