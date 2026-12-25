@@ -11,7 +11,8 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db import Check, Incident, Service, get_db, init_db, settings
+from app.db import Check, Incident, Service, engine, get_db, init_db, settings
+from app.observability import setup_observability
 
 
 @asynccontextmanager
@@ -21,6 +22,7 @@ async def lifespan(_):
 
 
 app = FastAPI(title="Sentinel API", lifespan=lifespan)
+setup_observability(app, engine)
 Db = Annotated[Session, Depends(get_db)]
 
 
