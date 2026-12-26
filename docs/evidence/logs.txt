@@ -1,0 +1,6 @@
+$ docker compose logs api | grep '/checks' | tail -5
+api-1  | {"time": "2026-12-25T21:44:11Z", "level": "INFO", "method": "GET", "path": "/services/999/checks", "status": 404, "duration_ms": 2.1, "trace_id": "2b03b73e02754297e6c286457e6a1386"}
+api-1  | {"time": "2026-12-25T21:44:12Z", "level": "INFO", "method": "POST", "path": "/checks", "status": 200, "duration_ms": 27.4, "trace_id": "28d99321f7f18bcde9879f975a5091d2"}
+api-1  | {"time": "2026-12-25T21:44:12Z", "level": "INFO", "method": "GET", "path": "/services/999/checks", "status": 404, "duration_ms": 2.1, "trace_id": "9c7b125bd73fdcd33b7922f8ef1b1b99"}
+api-1  | {"time": "2026-12-25T21:44:13Z", "level": "INFO", "method": "POST", "path": "/checks", "status": 200, "duration_ms": 25.1, "trace_id": "6f4e069c265438d95a603fac91dcd945"}
+api-1  | {"time": "2026-12-25T21:44:13Z", "level": "INFO", "method": "GET", "path": "/services/999/checks", "status": 404, "duration_ms": 2.4, "trace_id": "71d9653a83d107de06fc9b05992bad21"}
