@@ -51,6 +51,8 @@ def setup_observability(app: FastAPI, engine):
         entry |= {"duration_ms": round(seconds * 1000, 1), "trace_id": trace_id}
         log.log(logging.ERROR if error else logging.INFO, json.dumps(entry | ({"error": error} if error else {})))
         response.headers["X-Trace-Id"] = trace_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
         return response
 
     @app.get("/metrics", include_in_schema=False)

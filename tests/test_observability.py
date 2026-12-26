@@ -28,3 +28,9 @@ def test_unexpected_error_is_logged_and_hidden(client, service, caplog, monkeypa
     entry = json.loads(caplog.messages[-1])
     assert entry["level"] == "ERROR"
     assert "secret detail" in entry["error"]
+
+
+def test_security_headers_are_set(client):
+    headers = client.get("/health").headers
+    assert headers["X-Content-Type-Options"] == "nosniff"
+    assert headers["Cross-Origin-Resource-Policy"] == "same-origin"
